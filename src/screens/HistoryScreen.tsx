@@ -56,14 +56,14 @@ export function HistoryScreen() {
                   <MaterialCommunityIcons
                     name="trash-can-outline"
                     size={18}
-                    color="#EF4444"
+                    color="#0f766e"
                   />
                 </Pressable>
               </View>
 
               {/* Source text */}
               <Text
-                className="mt-3 text-base text-slate-900"
+                className="mt-3 text-base text-slate-800"
                 style={{ fontFamily: "Nunito_600SemiBold" }}
               >
                 {item.sourceText}
@@ -71,7 +71,7 @@ export function HistoryScreen() {
 
               {/* Translated text */}
               <Text
-                className="mt-2 text-base text-teal-700"
+                className="mt-2 text-base text-slate-900"
                 style={{ fontFamily: "Nunito_600SemiBold" }}
               >
                 {item.translatedText}
