@@ -1,15 +1,88 @@
 import "./global.css";
 
 import { StatusBar } from "expo-status-bar";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { NavigationContainer } from "@react-navigation/native";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+
 import { TranslateScreen } from "./src/screens/TranslateScreen";
+import { HistoryScreen } from "./src/screens/HistoryScreen";
+import { SavedScreen } from "./src/screens/SavedScreen";
+
+const Tab = createBottomTabNavigator();
 
 export default function App() {
   return (
     <>
-      {/* Main application screen */}
-      <TranslateScreen />
+      {/* Main navigation container */}
+      <NavigationContainer>
+        {/* Bottom tab navigation */}
+        <Tab.Navigator
+          screenOptions={{
+            headerShown: false,
+            tabBarActiveTintColor: "#0F766E",
+            tabBarInactiveTintColor: "#94A3B8",
+            tabBarStyle: {
+              height: 72,
+              paddingTop: 8,
+              paddingBottom: 12,
+              borderTopWidth: 0,
+              backgroundColor: "#FFFFFF",
+            },
+            tabBarLabelStyle: {
+              fontFamily: "Nunito_600SemiBold",
+              fontSize: 12,
+            },
+          }}
+        >
+          {/* Translate tab */}
+          <Tab.Screen
+            name="Translate"
+            component={TranslateScreen}
+            options={{
+              tabBarIcon: ({ color, size }) => (
+                <MaterialCommunityIcons
+                  name="translate"
+                  size={size}
+                  color={color}
+                />
+              ),
+            }}
+          />
 
-      {/* Controls the phone status bar style */}
+          {/* History tab */}
+          <Tab.Screen
+            name="History"
+            component={HistoryScreen}
+            options={{
+              tabBarIcon: ({ color, size }) => (
+                <MaterialCommunityIcons
+                  name="history"
+                  size={size}
+                  color={color}
+                />
+              ),
+            }}
+          />
+
+          {/* Saved tab */}
+          <Tab.Screen
+            name="Saved"
+            component={SavedScreen}
+            options={{
+              tabBarIcon: ({ color, size }) => (
+                <MaterialCommunityIcons
+                  name="bookmark-outline"
+                  size={size}
+                  color={color}
+                />
+              ),
+            }}
+          />
+        </Tab.Navigator>
+      </NavigationContainer>
+
+      {/* Phone status bar */}
       <StatusBar style="dark" />
     </>
   );
