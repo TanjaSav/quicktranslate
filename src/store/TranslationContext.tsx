@@ -7,6 +7,7 @@ type TranslationContextValue = {
   saved: TranslationItem[];
   addToHistory: (item: TranslationItem) => void;
   saveTranslation: (item: TranslationItem) => void;
+  deleteFromHistory: (id: string) => void;
 };
 
 const TranslationContext = createContext<TranslationContextValue | null>(null);
@@ -42,6 +43,13 @@ export function TranslationProvider({ children }: TranslationProviderProps) {
     });
   };
 
+  // Deletes translation from history
+  const deleteFromHistory = (id: string) => {
+    setHistory((currentHistory) =>
+      currentHistory.filter((item) => item.id !== id)
+    );
+  };
+
   return (
     <TranslationContext.Provider
       value={{
@@ -49,6 +57,7 @@ export function TranslationProvider({ children }: TranslationProviderProps) {
         saved,
         addToHistory,
         saveTranslation,
+        deleteFromHistory,
       }}
     >
       {children}
