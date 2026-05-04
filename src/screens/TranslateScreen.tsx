@@ -1,5 +1,14 @@
 import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import {
+  Keyboard,
+  Pressable,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+
+import { languages, type Language } from "../constants/languages";
 import { translateText } from "../services/translateApi";
 
 export function TranslateScreen() {
@@ -10,10 +19,18 @@ export function TranslateScreen() {
   const [translatedText, setTranslatedText] = useState("");
 
   // Stores selected source language
-  const [sourceLanguage, setSourceLanguage] = useState("English");
+  const [sourceLanguage, setSourceLanguage] = useState<Language>(languages[0]);
 
   // Stores selected target language
-  const [targetLanguage, setTargetLanguage] = useState("Russian");
+  const [targetLanguage, setTargetLanguage] = useState<Language>(languages[1]);
+
+  // Controls language picker visibility
+  const [showLanguagePicker, setShowLanguagePicker] = useState(false);
+
+  // Stores which language button is being edited
+  const [languagePickerType, setLanguagePickerType] = useState<
+    "source" | "target"
+  >("source");
 
   // Shows loading state while translation request is running
   const [isLoading, setIsLoading] = useState(false);
@@ -21,17 +38,36 @@ export function TranslateScreen() {
   // Maximum number of characters allowed in the input
   const maxChars = 200;
 
+  // Opens language picker for source or target language
+  const openLanguagePicker = (type: "source" | "target") => {
+    Keyboard.dismiss();
+    setLanguagePickerType(type);
+    setShowLanguagePicker(true);
+  };
+
+  // Selects language for source or target
+  const handleSelectLanguage = (language: Language) => {
+    if (languagePickerType === "source") {
+      setSourceLanguage(language);
+    } else {
+      setTargetLanguage(language);
+    }
+
+    // Clear old translation after changing language
+    setTranslatedText("");
+    setShowLanguagePicker(false);
+  };
+
   // Handles translate button press
   const handleTranslate = async () => {
+    // Hide keyboard
+    Keyboard.dismiss();
+
     // If input is empty, clear translation
     if (!inputText.trim()) {
       setTranslatedText("");
       return;
     }
-
-    // Convert selected language names to API language codes
-    const sourceLanguageCode = sourceLanguage === "English" ? "en" : "ru";
-    const targetLanguageCode = targetLanguage === "Russian" ? "ru" : "en";
 
     try {
       // Start loading
@@ -40,8 +76,8 @@ export function TranslateScreen() {
       // Translate text using API service
       const result = await translateText(
         inputText,
-        sourceLanguageCode,
-        targetLanguageCode
+        sourceLanguage.code,
+        targetLanguage.code
       );
 
       // Save translated text from API response
@@ -71,18 +107,21 @@ export function TranslateScreen() {
         className="text-3xl text-slate-900"
         style={{ fontFamily: "Nunito_700Bold" }}
       >
-        Translate Text
+        QuickTranslate
       </Text>
 
       {/* Language selector card */}
       <View className="mt-8 flex-row items-center rounded-xl bg-white p-4">
         {/* Source language button */}
-        <Pressable className="h-12 flex-1 items-center justify-center rounded-xl bg-slate-100">
+        <Pressable
+          onPress={() => openLanguagePicker("source")}
+          className="h-12 flex-1 items-center justify-center rounded-xl bg-slate-100"
+        >
           <Text
             className="text-base text-slate-900"
             style={{ fontFamily: "Nunito_600SemiBold" }}
           >
-            {sourceLanguage}
+            {sourceLanguage.name}
           </Text>
         </Pressable>
 
@@ -100,25 +139,69 @@ export function TranslateScreen() {
         </Pressable>
 
         {/* Target language button */}
-        <Pressable className="h-12 flex-1 items-center justify-center rounded-xl bg-slate-100">
+        <Pressable
+          onPress={() => openLanguagePicker("target")}
+          className="h-12 flex-1 items-center justify-center rounded-xl bg-slate-100"
+        >
           <Text
             className="text-base text-slate-900"
             style={{ fontFamily: "Nunito_600SemiBold" }}
           >
-            {targetLanguage}
+            {targetLanguage.name}
           </Text>
         </Pressable>
       </View>
 
+      {/* Language picker */}
+      {showLanguagePicker ? (
+        <View className="mt-3 rounded-xl bg-white p-3">
+          {languages.map((language) => (
+            <Pressable
+              key={language.code}
+              onPress={() => handleSelectLanguage(language)}
+              className="rounded-xl px-4 py-3"
+            >
+              <Text
+                className="text-base text-slate-900"
+                style={{ fontFamily: "Nunito_600SemiBold" }}
+              >
+                {language.name}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
+
       {/* Input text card */}
       <View className="mt-6 rounded-xl bg-white px-4 py-2">
-        {/* Input language label */}
-        <Text
-          className="text-base text-slate-500"
-          style={{ fontFamily: "Nunito_400Regular" }}
-        >
-          {sourceLanguage}
-        </Text>
+        {/* Input card header */}
+        <View className="flex-row items-center justify-between">
+          {/* Input language label */}
+          <Text
+            className="text-base text-slate-500"
+            style={{ fontFamily: "Nunito_400Regular" }}
+          >
+            {sourceLanguage.name}
+          </Text>
+
+          {/* Clear input button */}
+          {inputText.length > 0 ? (
+            <Pressable
+              onPress={() => {
+                Keyboard.dismiss();
+                setInputText("");
+                setTranslatedText("");
+              }}
+              className="h-8 w-8 items-center justify-center rounded-xl bg-slate-100"
+            >
+              <MaterialCommunityIcons
+                name="eraser"
+                size={18}
+                color="#0F766E"
+              />
+            </Pressable>
+          ) : null}
+        </View>
 
         {/* Text input field */}
         <TextInput
@@ -128,6 +211,9 @@ export function TranslateScreen() {
           placeholderTextColor="#94A3B8"
           multiline
           maxLength={maxChars}
+          returnKeyType="done"
+          onSubmitEditing={Keyboard.dismiss}
+          blurOnSubmit
           className="min-h-28 text-xl text-slate-900"
           style={{ fontFamily: "Nunito_400Regular" }}
         />
@@ -164,7 +250,7 @@ export function TranslateScreen() {
           className="text-base text-slate-500"
           style={{ fontFamily: "Nunito_400Regular" }}
         >
-          {targetLanguage}
+          {targetLanguage.name}
         </Text>
 
         {/* Translated text */}

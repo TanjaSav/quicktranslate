@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "translator-app",
-    "slug": "translator-app",
+    "name": "QuickTranslate",
+    "slug": "quicktranslate",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
