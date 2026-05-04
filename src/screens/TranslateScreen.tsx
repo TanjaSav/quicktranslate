@@ -11,6 +11,8 @@ import * as Clipboard from "expo-clipboard";
 
 import { languages, type Language } from "../constants/languages";
 import { translateText } from "../services/translateApi";
+import { useTranslations } from "../store/TranslationContext";
+import type { TranslationItem } from "../types/translation";
 
 export function TranslateScreen() {
   // Stores the text that user types
@@ -41,6 +43,9 @@ export function TranslateScreen() {
 
   // Shows whether current translation is saved
   const [isSaved, setIsSaved] = useState(false);
+
+  // Gives access to global history and saved translations
+  const { addToHistory, saveTranslation } = useTranslations();
 
   // Maximum number of characters allowed in the input
   const maxChars = 200;
@@ -103,6 +108,19 @@ export function TranslateScreen() {
 
       // Save translated text from API response
       setTranslatedText(result);
+
+      // Create new history item
+      const newTranslation: TranslationItem = {
+        id: Date.now().toString(),
+        sourceText: inputText,
+        translatedText: result,
+        sourceLanguage,
+        targetLanguage,
+        createdAt: new Date().toISOString(),
+      };
+
+      // Add successful translation to history
+      addToHistory(newTranslation);
     } catch (error) {
       // Show simple error text if request fails
       setTranslatedText("Translation failed. Please try again.");
@@ -139,13 +157,23 @@ export function TranslateScreen() {
     }, 1500);
   };
 
-  // Saves or unsaves current translation
+  // Saves current translation to global saved list
   const handleSaveTranslation = () => {
     if (!translatedText) {
       return;
     }
 
-    setIsSaved((currentValue) => !currentValue);
+    const savedTranslation: TranslationItem = {
+      id: Date.now().toString(),
+      sourceText: inputText,
+      translatedText,
+      sourceLanguage,
+      targetLanguage,
+      createdAt: new Date().toISOString(),
+    };
+
+    saveTranslation(savedTranslation);
+    setIsSaved(true);
   };
 
   return (
