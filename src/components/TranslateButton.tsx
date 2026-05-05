@@ -10,13 +10,18 @@ export function TranslateButton({ isLoading, onPress }: TranslateButtonProps) {
     <Pressable
       onPress={onPress}
       disabled={isLoading}
-      className={`mt-5 h-14 items-center justify-center rounded-xl ${
-        isLoading ? "bg-teal-500" : "bg-teal-600"
-      }`}
+      className="mt-5 h-14 items-center justify-center rounded-xl"
+      style={{
+        backgroundColor: isLoading ? "#14B8A6" : "#0F766E",
+        opacity: isLoading ? 0.85 : 1,
+      }}
     >
       <Text
-        className="text-lg text-white"
-        style={{ fontFamily: "Nunito_700Bold" }}
+        className="text-lg"
+        style={{
+          fontFamily: "Nunito_700Bold",
+          color: "#FFFFFF",
+        }}
       >
         {isLoading ? "Translating..." : "Translate"}
       </Text>

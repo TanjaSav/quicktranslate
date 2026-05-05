@@ -22,7 +22,10 @@ export function LanguagePicker({
   }
 
   return (
-    <View className="max-h-72 rounded-xl bg-white p-3">
+    <View
+      className="max-h-72 rounded-xl p-3"
+      style={{ backgroundColor: "#FFFFFF" }}
+    >
       <ScrollView showsVerticalScrollIndicator={false}>
         {languages.map((language) => {
           // Checks if this language is currently selected
@@ -38,8 +41,11 @@ export function LanguagePicker({
               className="flex-row items-center justify-between rounded-xl px-4 py-3"
             >
               <Text
-                className="text-base text-slate-900"
-                style={{ fontFamily: "Nunito_600SemiBold" }}
+                className="text-base"
+                style={{
+                  fontFamily: "Nunito_600SemiBold",
+                  color: "#0F172A",
+                }}
               >
                 {language.name}
               </Text>
@@ -47,8 +53,11 @@ export function LanguagePicker({
               {/* Selected language checkmark */}
               {isSelected ? (
                 <Text
-                  className="text-base text-teal-600"
-                  style={{ fontFamily: "Nunito_700Bold" }}
+                  className="text-base"
+                  style={{
+                    fontFamily: "Nunito_700Bold",
+                    color: "#0F766E",
+                  }}
                 >
                   ✓
                 </Text>

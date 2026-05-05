@@ -21,65 +21,63 @@ export function TranslationResultCard({
   onSave,
 }: TranslationResultCardProps) {
   return (
-    <View className="mt-6 rounded-xl bg-white px-4 py-2">
-      {/* Result language label */}
-      <Text
-        className="text-base text-slate-500"
-        style={{ fontFamily: "Nunito_400Regular" }}
-      >
-        {targetLanguage.name}
-      </Text>
+    <View
+      className="mt-6 rounded-xl px-4 py-2"
+      style={{ backgroundColor: "#FFFFFF" }}
+    >
+      {/* Result card header */}
+      <View className="flex-row items-center justify-between">
+        {/* Result language label */}
+        <Text
+          className="text-base"
+          style={{
+            fontFamily: "Nunito_400Regular",
+            color: "#475569",
+          }}
+        >
+          {targetLanguage.name}
+        </Text>
 
-      {/* Translated text */}
-      <Text
-        className="mt-2 min-h-28 text-xl"
-        style={{
-          fontFamily: "Nunito_400Regular",
-          color: translatedText ? "#0F172A" : "#94A3B8",
-        }}
-      >
-        {translatedText || targetLanguage.resultPlaceholder}
-      </Text>
-
-      {/* Result actions */}
-      {translatedText ? (
-        <View className="mt-3 flex-row items-center gap-3">
-          {/* Copy button */}
+        {/* Copy button */}
+        {translatedText ? (
           <Pressable
             onPress={onCopy}
-            className="flex-row items-center rounded-xl bg-slate-100 px-3 py-2"
+            className="h-8 w-8 items-center justify-center rounded-xl"
+            style={{ backgroundColor: "#E2E8F0" }}
           >
             <MaterialCommunityIcons
               name={isCopied ? "check" : "content-copy"}
               size={18}
               color="#0F766E"
             />
-
-            <Text
-              className="ml-2 text-sm text-teal-700"
-              style={{ fontFamily: "Nunito_600SemiBold" }}
-            >
-              {isCopied ? "Copied" : "Copy"}
-            </Text>
           </Pressable>
+        ) : null}
+      </View>
 
-          {/* Save button */}
+      {/* Translated text */}
+      <Text
+        className="mt-2 min-h-28 text-xl"
+        style={{
+          fontFamily: "Nunito_400Regular",
+          color: translatedText ? "#0F172A" : "#64748B",
+        }}
+      >
+        {translatedText || targetLanguage.resultPlaceholder}
+      </Text>
+
+      {/* Save action */}
+      {translatedText ? (
+        <View className="mt-3 flex-row justify-end">
           <Pressable
             onPress={onSave}
-            className="flex-row items-center rounded-xl bg-slate-100 px-3 py-2"
+            className="h-8 w-8 items-center justify-center rounded-xl"
+            style={{ backgroundColor: "#E2E8F0" }}
           >
             <MaterialCommunityIcons
               name={isSaved ? "bookmark" : "bookmark-outline"}
               size={18}
               color="#0F766E"
             />
-
-            <Text
-              className="ml-2 text-sm text-teal-700"
-              style={{ fontFamily: "Nunito_600SemiBold" }}
-            >
-              {isSaved ? "Saved" : "Save"}
-            </Text>
           </Pressable>
         </View>
       ) : null}

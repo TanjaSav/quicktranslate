@@ -16,15 +16,22 @@ export function LanguageSelector({
   onSwapLanguages,
 }: LanguageSelectorProps) {
   return (
-    <View className="mt-8 flex-row items-center rounded-xl bg-white p-4">
+    <View
+      className="mt-8 flex-row items-center rounded-xl p-4"
+      style={{ backgroundColor: "#FFFFFF" }}
+    >
       {/* Source language button */}
       <Pressable
         onPress={() => onOpenLanguagePicker("source")}
-        className="h-12 flex-1 items-center justify-center rounded-xl bg-slate-100"
+        className="h-12 flex-1 items-center justify-center rounded-xl"
+        style={{ backgroundColor: "#E2E8F0" }}
       >
         <Text
-          className="text-base text-slate-900"
-          style={{ fontFamily: "Nunito_600SemiBold" }}
+          className="text-base"
+          style={{
+            fontFamily: "Nunito_600SemiBold",
+            color: "#0F172A",
+          }}
         >
           {sourceLanguage.name}
         </Text>
@@ -33,11 +40,15 @@ export function LanguageSelector({
       {/* Swap languages button */}
       <Pressable
         onPress={onSwapLanguages}
-        className="mx-3 h-11 w-11 items-center justify-center rounded-xl bg-teal-500"
+        className="mx-3 h-11 w-11 items-center justify-center rounded-xl"
+        style={{ backgroundColor: "#0F766E" }}
       >
         <Text
-          className="text-2xl text-white"
-          style={{ fontFamily: "Nunito_700Bold" }}
+          className="text-2xl"
+          style={{
+            fontFamily: "Nunito_700Bold",
+            color: "#FFFFFF",
+          }}
         >
           ⇄
         </Text>
@@ -46,11 +57,15 @@ export function LanguageSelector({
       {/* Target language button */}
       <Pressable
         onPress={() => onOpenLanguagePicker("target")}
-        className="h-12 flex-1 items-center justify-center rounded-xl bg-slate-100"
+        className="h-12 flex-1 items-center justify-center rounded-xl"
+        style={{ backgroundColor: "#E2E8F0" }}
       >
         <Text
-          className="text-base text-slate-900"
-          style={{ fontFamily: "Nunito_600SemiBold" }}
+          className="text-base"
+          style={{
+            fontFamily: "Nunito_600SemiBold",
+            color: "#0F172A",
+          }}
         >
           {targetLanguage.name}
         </Text>

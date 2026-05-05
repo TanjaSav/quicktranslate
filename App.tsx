@@ -26,8 +26,8 @@ export default function App() {
               tabBarActiveTintColor: "#0F766E",
               tabBarInactiveTintColor: "#94A3B8",
               tabBarStyle: {
-                height: 72,
-                paddingTop: 8,
+                height: 76,
+                paddingTop: 6,
                 paddingBottom: 16,
                 borderTopWidth: 0,
                 backgroundColor: "#FFFFFF",
@@ -87,7 +87,7 @@ export default function App() {
       </TranslationProvider>
 
       {/* Phone status bar */}
-      <StatusBar style="dark" />
+      <StatusBar style="light" backgroundColor="#FFFFFF"/>
     </>
   );
 }

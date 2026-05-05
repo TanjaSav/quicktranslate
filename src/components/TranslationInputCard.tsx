@@ -19,13 +19,19 @@ export function TranslationInputCard({
   onClear,
 }: TranslationInputCardProps) {
   return (
-    <View className="mt-6 rounded-xl bg-white px-4 py-2">
+    <View
+      className="mt-6 rounded-xl px-4 py-2"
+      style={{ backgroundColor: "#FFFFFF" }}
+    >
       {/* Input card header */}
       <View className="flex-row items-center justify-between">
         {/* Input language label */}
         <Text
-          className="text-base text-slate-500"
-          style={{ fontFamily: "Nunito_400Regular" }}
+          className="text-base"
+          style={{
+            fontFamily: "Nunito_400Regular",
+            color: "#475569",
+          }}
         >
           {sourceLanguage.name}
         </Text>
@@ -34,7 +40,8 @@ export function TranslationInputCard({
         {inputText.length > 0 ? (
           <Pressable
             onPress={onClear}
-            className="h-8 w-8 items-center justify-center rounded-xl bg-slate-100"
+            className="h-8 w-8 items-center justify-center rounded-xl"
+            style={{ backgroundColor: "#E2E8F0" }}
           >
             <MaterialCommunityIcons name="eraser" size={18} color="#0F766E" />
           </Pressable>
@@ -46,20 +53,26 @@ export function TranslationInputCard({
         value={inputText}
         onChangeText={onChangeText}
         placeholder={sourceLanguage.inputPlaceholder}
-        placeholderTextColor="#94A3B8"
+        placeholderTextColor="#64748B"
         multiline
         maxLength={maxChars}
         returnKeyType="done"
         onSubmitEditing={Keyboard.dismiss}
         blurOnSubmit
-        className="min-h-28 text-xl text-slate-900"
-        style={{ fontFamily: "Nunito_400Regular" }}
+        className="min-h-28 text-xl"
+        style={{
+          fontFamily: "Nunito_400Regular",
+          color: "#0F172A",
+        }}
       />
 
       {/* Character counter */}
       <Text
-        className="mt-2 text-right text-sm text-slate-500"
-        style={{ fontFamily: "Nunito_400Regular" }}
+        className="mt-2 text-right text-sm"
+        style={{
+          fontFamily: "Nunito_400Regular",
+          color: "#475569",
+        }}
       >
         {inputText.length}/{maxChars}
       </Text>
