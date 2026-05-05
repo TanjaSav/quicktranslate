@@ -14,12 +14,6 @@ export async function translateText(
 
   const url = `https://api.mymemory.translated.net/get?${params.toString()}`;
 
-  // Debug logs
-  console.log("Request URL:", url);
-  console.log("Language codes:", {
-    sourceLanguageCode,
-    targetLanguageCode,
-  });
 
   const response = await fetch(url);
   const data = await response.json();
