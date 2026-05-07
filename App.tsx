@@ -45,14 +45,13 @@ export default function App() {
               options={{
                 tabBarIcon: ({ color, size }) => (
                   <MaterialCommunityIcons
-                    name="translate"
+                    name="swap-horizontal"
                     size={size}
                     color={color}
                   />
                 ),
               }}
             />
-
             {/* History tab */}
             <Tab.Screen
               name="History"
@@ -87,7 +86,8 @@ export default function App() {
       </TranslationProvider>
 
       {/* Phone status bar */}
-      <StatusBar style="light" backgroundColor="#FFFFFF"/>
+      <StatusBar style="dark" backgroundColor="#FFFFFF"/>
     </>
   );
 }
+
